@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shan Choubey | Gravitational-Wave Astrophysics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">BS-MS Student · IISER Pune</p>
+      <h1>Shan Choubey</h1>
+      <p class="subtitle">
+        Exploring gravitational-wave astronomy, compact binary coalescences,
+        wave-optics gravitational lensing, and relativistic astrophysics.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="#explorer">Interactive Demo</a>
+        <a class="btn" href="https://github.com/shanchoubey26-debug/gw-wave-optics-microlensing" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn" href="assets/technical_note.pdf" target="_blank" rel="noopener">Technical Note (PDF)</a>
+        <a class="btn" href="mailto:shan.choubey@students.iiserpune.ac.in">Email</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="project" class="card">
+      <span class="tag">Featured Research Project</span>
+      <h2>Wave-Optics Microlensing of Compact Binary Gravitational Waves</h2>
+      <p>
+        Built an end-to-end Python framework from scratch to model how compact dark-matter
+        lenses (10–10<sup>4</sup> M<sub>&odot;</sub>) imprint diffraction and interference
+        fringes onto inspiraling binary black hole signals in the Advanced LIGO band.
+      </p>
+      <ul class="highlights">
+        <li><strong>3.5PN TaylorF2 Engine:</strong> Implemented frequency-domain inspiral phasing, analytical aLIGO design PSD, and noise-weighted matched-filter SNR calculations.</li>
+        <li><strong>Wave-Optics Amplification:</strong> Evaluated the exact Takahashi–Nakamura hypergeometric factor <em>F(w, y)</em> stitched smoothly onto the geometric-optics limit (relative error &lt; 3 &times; 10<sup>-4</sup> at <em>w</em> = 100).</li>
+        <li><strong>Detectability &amp; Inference:</strong> Computed FFT-maximized mismatch maps across (<em>M<sub>Lz</sub></em>, <em>y</em>), Lindblom distinguishability contours, and Fisher Information Matrix uncertainties.</li>
+      </ul>
+
+      <div id="explorer" class="embed-box">
+        <div class="embed-header">
+          <span>Live Interactive Explorer — Vary Lens Mass &amp; Impact Parameter</span>
+          <a href="assets/microlensing_explorer.html" target="_blank" rel="noopener">Open Fullscreen &rarr;</a>
+        </div>
+        <iframe
+          src="assets/microlensing_explorer.html"
+          title="Interactive GW Microlensing Explorer"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <div class="card">
+        <h2>Research Interests</h2>
+        <ul>
+          <li>Gravitational-wave data analysis &amp; matched filtering</li>
+          <li>Strong &amp; wave-optics lensing of gravitational waves</li>
+          <li>Compact binary waveform modeling &amp; tests of GR</li>
+          <li>Neutron star equation of state &amp; relativistic astrophysics</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Technical Toolkit</h2>
+        <ul>
+          <li><strong>Languages:</strong> Python, LaTeX, PowerShell / Bash</li>
+          <li><strong>Scientific Stack:</strong> NumPy, SciPy, mpmath, Matplotlib, Plotly, emcee</li>
+          <li><strong>Methods:</strong> Matched filtering, FFT overlap optimization, Fisher matrix, Bayesian MCMC</li>
+          <li><strong>Tools:</strong> Git, GitHub, VS Code, Jupyter, pytest</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>&copy; 2026 Shan Choubey · Open to Summer 2027 Gravitational-Wave Research Internships · <a href="https://github.com/shanchoubey26-debug" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+</body>
+</html>
