@@ -9,40 +9,95 @@
 <body>
   <header class="hero">
     <div class="container">
-      <p class="eyebrow">BS-MS Student · IISER Pune</p>
+      <p class="eyebrow">BS-MS Student &middot; IISER Pune</p>
       <h1>Shan Choubey</h1>
       <p class="subtitle">
-        Exploring gravitational-wave astronomy, compact binary coalescences,
-        wave-optics gravitational lensing, and relativistic astrophysics.
+        Exploring gravitational-wave astronomy, relativistic compact objects, Bayesian parameter estimation,
+        strong-field tests of General Relativity, wave-optics gravitational lensing, and simulation-based machine learning.
       </p>
       <div class="cta-row">
-        <a class="btn primary" href="#explorer">Interactive Demo</a>
-        <a class="btn" href="https://github.com/shanchoubey26-debug/gw-wave-optics-microlensing" target="_blank" rel="noopener">GitHub Repo</a>
-        <a class="btn" href="assets/technical_note.pdf" target="_blank" rel="noopener">Technical Note (PDF)</a>
-        <a class="btn" href="assets/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a class="btn primary" href="assets/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a class="btn" href="#gw-pe-tgr">Projects</a>
+        <a class="btn" href="https://github.com/shanchoubey26-debug" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/shan-choubey-2a7952306" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="mailto:shan.choubey@students.iiserpune.ac.in">Email</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section id="project" class="card">
-      <span class="tag">Featured Research Project</span>
+    <!-- FLAGSHIP PROJECT 1 -->
+    <section id="gw-pe-tgr" class="card">
+      <div class="card-top">
+        <span class="tag">Flagship Research Project &middot; Dec 2026</span>
+        <a href="https://github.com/shanchoubey26-debug/gw-coherent-pe-tgr/actions/workflows/ci.yml" target="_blank" rel="noopener">
+          <img src="https://github.com/shanchoubey26-debug/gw-coherent-pe-tgr/actions/workflows/ci.yml/badge.svg" alt="Physics &amp; Likelihood CI" class="ci-badge" />
+        </a>
+      </div>
+      <h2>Coherent Bayesian PE, Tests of GR &amp; Neural Posterior Estimation on Real LVK Data</h2>
+      <p>
+        Built an end-to-end gravitational-wave inference, strong-field General Relativity testing, and
+        amortized Simulation-Based Inference (SBI) pipeline from scratch on real LIGO&ndash;Virgo (GWOSC)
+        binary black hole events (GW150914, GW151226, GW170814).
+      </p>
+      <div class="project-links">
+        <a class="btn primary" href="https://github.com/shanchoubey26-debug/gw-coherent-pe-tgr" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn" href="assets/gw_pe_tgr_report.pdf" target="_blank" rel="noopener">Technical Report (PDF)</a>
+      </div>
+      <ul class="highlights">
+        <li><strong>Real-Data Conditioning &amp; Coherent Likelihood:</strong> Median-Welch PSD estimation (Gaussianity KS audits &sigma; &isin; [0.988, 1.006]) and a multi-detector Whittle log-likelihood engine with antenna tensors (<em>F</em><sub>+</sub>, <em>F</em><sub>&times;</sub>), Earth-rotation time delays, <code>IMRPhenomD</code> waveforms, and analytical Bessel-<em>I</em><sub>0</sub> phase marginalization&mdash;validated against LALSuite (&lt; 10<sup>&minus;12</sup>) and Bilby (&lt; 10<sup>&minus;6</sup>) under an 11-test <code>pytest</code> CI suite.</li>
+        <li><strong>Multi-Detector Bayesian PE &amp; Fisher Audit:</strong> Full 10D nested sampling (<code>dynesty</code>) and ensemble MCMC (<code>emcee</code>), demonstrating a &gt; 6&times; reduction in 90% sky area for GW170814 upon adding Virgo (285.2 &rarr; 45.8 deg<sup>2</sup>) and quantifying Fisher Matrix breakdowns via Jensen&ndash;Shannon divergence (JSD(cos&iota;) : 0.28 &rarr; 0.91 bits).</li>
+        <li><strong>Strong-Field Tests of General Relativity:</strong> Inspiral&ndash;Merger&ndash;Ringdown (IMR) consistency test on GW150914 (<em>f</em><sub>cut</sub> = 131 Hz) and 1.5PN TIGER/ppE phase tests on GW151226 cross-checked with Savage&ndash;Dickey ratios, contrasting GR-consistent real data (ln &#x212C; &lt; 0) against decisive detection (ln &#x212C; = +85.14) on a synthetic &delta;&phi;&#770;<sub>3</sub> = 0.500 injection.</li>
+        <li><strong>Amortized PyTorch Normalizing Flow (SBI):</strong> Truncated-SVD (<em>K</em> = 128) conditional coupling flow with exact on-the-fly &#x1D49E;&#x1D4A9;(0, <em>I</em>) noise augmentation, passing 500-injection P&ndash;P calibration (KS <em>p</em> &isin; [0.21, 0.67]) and generating 10<sup>4</sup> zero-shot GW150914 posterior samples in 0.24 s.</li>
+      </ul>
+
+      <div class="figure-grid">
+        <figure class="figure-card">
+          <a href="assets/03_q_transforms.png" target="_blank" rel="noopener">
+            <img src="assets/03_q_transforms.png" alt="GW150914 H1 and L1 Constant-Q Spectrograms" loading="lazy" />
+          </a>
+          <figcaption>GW150914 H1 &amp; L1 constant-<em>Q</em> chirp spectrograms (GWOSC real strain).</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="assets/GW170814_skymap_2det_vs_3det.png" target="_blank" rel="noopener">
+            <img src="assets/GW170814_skymap_2det_vs_3det.png" alt="GW170814 2-Detector vs 3-Detector Sky Map" loading="lazy" />
+          </a>
+          <figcaption>GW170814 90% sky localization: 285.2 &rarr; 45.8 deg<sup>2</sup> (&gt; 6&times; tighter with Virgo).</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="assets/02_pp_calibration_plot.png" target="_blank" rel="noopener">
+            <img src="assets/02_pp_calibration_plot.png" alt="PyTorch SVD-NPE 500-Injection P-P Calibration" loading="lazy" />
+          </a>
+          <figcaption>PyTorch SVD-NPE 500-injection P&ndash;P calibration (all KS <em>p</em> &isin; [0.21, 0.67]).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- RESEARCH PROJECT 2 -->
+    <section id="microlensing" class="card">
+      <div class="card-top">
+        <span class="tag">Research Project &middot; Nov 2026</span>
+      </div>
       <h2>Wave-Optics Microlensing of Compact Binary Gravitational Waves</h2>
       <p>
         Built an end-to-end Python framework from scratch to model how compact dark-matter
-        lenses (10–10<sup>4</sup> M<sub>&odot;</sub>) imprint diffraction and interference
+        lenses (10&ndash;10<sup>4</sup> M<sub>&odot;</sub>) imprint diffraction and interference
         fringes onto inspiraling binary black hole signals in the Advanced LIGO band.
       </p>
+      <div class="project-links">
+        <a class="btn primary" href="#explorer">Interactive Demo</a>
+        <a class="btn" href="https://github.com/shanchoubey26-debug/gw-wave-optics-microlensing" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn" href="assets/technical_note.pdf" target="_blank" rel="noopener">Technical Note (PDF)</a>
+      </div>
       <ul class="highlights">
         <li><strong>3.5PN TaylorF2 Engine:</strong> Implemented frequency-domain inspiral phasing, analytical aLIGO design PSD, and noise-weighted matched-filter SNR calculations.</li>
-        <li><strong>Wave-Optics Amplification:</strong> Evaluated the exact Takahashi–Nakamura hypergeometric factor <em>F(w, y)</em> stitched smoothly onto the geometric-optics limit (relative error &lt; 3 &times; 10<sup>-4</sup> at <em>w</em> = 100).</li>
-        <li><strong>Detectability &amp; Inference:</strong> Computed FFT-maximized mismatch maps across (<em>M<sub>Lz</sub></em>, <em>y</em>), Lindblom distinguishability contours, and Fisher Information Matrix uncertainties.</li>
+        <li><strong>Wave-Optics Amplification:</strong> Evaluated the exact Takahashi&ndash;Nakamura hypergeometric factor <em>F(w, y)</em> stitched smoothly onto the geometric-optics limit (relative error &lt; 3 &times; 10<sup>&minus;4</sup> at <em>w</em> = 100).</li>
+        <li><strong>Detectability &amp; Inference:</strong> Computed FFT-maximized mismatch maps across (<em>M</em><sub>Lz</sub>, <em>y</em>), Lindblom distinguishability contours, and Fisher Information Matrix uncertainties.</li>
       </ul>
 
       <div id="explorer" class="embed-box">
         <div class="embed-header">
-          <span>Live Interactive Explorer — Vary Lens Mass &amp; Impact Parameter</span>
+          <span>Live Interactive Explorer &mdash; Vary Lens Mass &amp; Impact Parameter</span>
           <a href="assets/microlensing_explorer.html" target="_blank" rel="noopener">Open Fullscreen &rarr;</a>
         </div>
         <iframe
@@ -58,25 +113,25 @@
         <h2>Research Interests</h2>
         <ul>
           <li>Gravitational-wave data analysis &amp; matched filtering</li>
-          <li>Strong &amp; wave-optics lensing of gravitational waves</li>
-          <li>Compact binary waveform modeling &amp; tests of GR</li>
-          <li>Neutron star equation of state &amp; relativistic astrophysics</li>
+          <li>Bayesian parameter estimation &amp; simulation-based inference (SBI)</li>
+          <li>Strong-field tests of General Relativity &amp; waveform modeling</li>
+          <li>Wave-optics gravitational lensing of compact binaries</li>
         </ul>
       </div>
       <div class="card">
         <h2>Technical Toolkit</h2>
         <ul>
-          <li><strong>Languages:</strong> Python, LaTeX, PowerShell / Bash</li>
-          <li><strong>Scientific Stack:</strong> NumPy, SciPy, mpmath, Matplotlib, Plotly, emcee</li>
-          <li><strong>Methods:</strong> Matched filtering, FFT overlap optimization, Fisher matrix, Bayesian MCMC</li>
-          <li><strong>Tools:</strong> Git, GitHub, VS Code, Jupyter, pytest</li>
+          <li><strong>GW &amp; Inference:</strong> GWpy, LALSuite, PyCBC, Bilby, dynesty, emcee</li>
+          <li><strong>Scientific Python &amp; ML:</strong> Python, NumPy, SciPy, mpmath, PyTorch, Scikit-learn, Matplotlib, Plotly</li>
+          <li><strong>Methods:</strong> Matched filtering, coherent Whittle likelihood, nested sampling, Fisher matrix, normalizing flows</li>
+          <li><strong>Tools &amp; Systems:</strong> Git, GitHub Actions CI, Linux / Bash, Jupyter, pytest, LaTeX</li>
         </ul>
       </div>
     </section>
   </main>
 
   <footer class="footer container">
-    <p>&copy; 2026 Shan Choubey · Open to Summer 2027 Gravitational-Wave Research Internships · <a href="https://github.com/shanchoubey26-debug" target="_blank" rel="noopener">GitHub</a></p>
+    <p>&copy; 2026 Shan Choubey &middot; Open to Summer 2027 Gravitational-Wave Research Internships &middot; <a href="https://github.com/shanchoubey26-debug" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://www.linkedin.com/in/shan-choubey-2a7952306" target="_blank" rel="noopener">LinkedIn</a></p>
   </footer>
 </body>
 </html>
