@@ -166,3 +166,8 @@ iframe { width: 100%; height: 560px; border: none; display: block; }
     height: auto;
   }
 }
+
+/* iframe-height-fix: prevent internal vertical scrollbar in Plotly embed */
+.embed-box iframe {
+  min-height: 560px;
+}
